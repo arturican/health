@@ -1,0 +1,30 @@
+import { expect, test } from './fixtures'
+
+test('тема следует системе, сохраняет ручной выбор и возвращается к системной', async ({ page }) => {
+  const document = page.locator('html')
+  await page.clock.setFixedTime(new Date('2026-10-14T12:00:00Z'))
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await page.goto('/#settings')
+  const picker = page.getByRole('combobox', { name: 'Цветовая тема' })
+  await expect(picker).toHaveValue('system')
+  await expect(document).toHaveAttribute('data-theme', 'dark')
+  await expect(document).toHaveCSS('color-scheme', 'dark')
+
+  await picker.selectOption('light')
+  await expect(document).toHaveAttribute('data-theme', 'light')
+  await page.getByRole('link', { name: 'Сегодня', exact: true }).click()
+  await expect(document).toHaveAttribute('data-theme', 'light')
+  await page.getByRole('link', { name: 'Настройки', exact: true }).click()
+  await expect(picker).toHaveValue('light')
+  await page.reload()
+  await expect(picker).toHaveValue('light')
+  await expect(document).toHaveAttribute('data-theme', 'light')
+
+  await picker.selectOption('dark')
+  await page.emulateMedia({ colorScheme: 'light' })
+  await expect(document).toHaveAttribute('data-theme', 'dark')
+  await picker.selectOption('system')
+  await expect(document).toHaveAttribute('data-theme', 'light')
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await expect(document).toHaveAttribute('data-theme', 'dark')
+})
