@@ -5,7 +5,8 @@ import { localDate } from '../domain/input'
 import { downloadJson } from '../ui/download'
 import { Feedback, useAction } from '../ui/actions'
 import { readBackupFile } from '../ui/backupFile'
-import { Field } from '../ui/Field'
+import { readThemePreference, setThemePreference } from '../theme'
+import { Field, SelectField } from '../ui/Field'
 import { EnergyPlanSettings } from './EnergyPlanSettings'
 import { StorageBoundary } from '../ui/StorageBoundary'
 import { FullBackupExport } from './FullBackupExport'
@@ -17,10 +18,24 @@ import '../settings.css'
 import { EmailBinding } from '../client/EmailBinding'
 
 export function SettingsPage() {
+  const [theme, setTheme] = useState(readThemePreference)
   const [resetVersion, setResetVersion] = useState(0)
   return <section className="page settings-page" aria-labelledby="settings-title">
     <h1 id="settings-title">Настройки</h1>
     <p>План дневника, видимость разделов и управление вашими данными.</p>
+    <section className="card" aria-labelledby="appearance-title">
+      <h2 id="appearance-title">Оформление</h2>
+      <SelectField label="Цветовая тема" name="theme" value={theme} onChange={event => {
+        const next = event.currentTarget.value
+        if (next !== 'system' && next !== 'light' && next !== 'dark') return
+        setThemePreference(next)
+        setTheme(next)
+      }}>
+        <option value="system">Как в системе</option>
+        <option value="light">Светлая</option>
+        <option value="dark">Тёмная</option>
+      </SelectField>
+    </section>
     <EmailBinding />
     <SettingsContent key={resetVersion} />
     <DeleteDiary onCleared={() => { setResetVersion(version => version + 1) }} />

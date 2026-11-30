@@ -52,7 +52,6 @@ export function App() {
       <a className="skip-link" href="#main" onClick={event => { event.preventDefault(); main.current?.focus() }}>Перейти к содержимому</a>
       <header className="site-header">
         <span className="brand"><span className="brand-mark" aria-hidden="true"><Icon name="heart" /></span> Дневник здоровья</span>
-        <span className="edition">Личный дневник · На сервере</span>
       </header>
       <div className="navigation-region">
         <Navigation active={route} showPhotos={Boolean(visibility?.value.showPhotos)} showDocuments={Boolean(visibility?.value.showDocuments)} />
@@ -73,13 +72,12 @@ export function App() {
       </main>
       <aside className="storage-note" aria-label="Хранение дневника">
         <Icon name="documents" />
-        <strong>Ваши записи — рядом</strong>
-        <p>Хранятся на сервере вашего дневника.</p>
+        <strong>Хранение и доступ</strong>
+        <p>Записи хранятся в вашем аккаунте.</p>
         <a href="#settings">Резервная копия</a>
         <div style={{ overflowWrap: 'anywhere' }}><SessionControls /></div>
       </aside>
       <footer className="site-footer">
-        <span>Наблюдать. Записывать. Заботиться о себе.</span>
         <span>Дневник не заменяет консультацию специалиста.</span>
       </footer>
       </div>

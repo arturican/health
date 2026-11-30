@@ -2,12 +2,15 @@ import { useId, useState, type KeyboardEvent, type MouseEvent } from 'react'
 import { weightPlot } from '../domain/weightPlot'
 import type { Weight } from '../domain/profile'
 import { SelectField } from './Field'
+import { LoadingState } from './LoadingState'
 import '../chart.css'
 
 function amount(value: number) { return String(value).replace('.', ',') }
 function dateLabel(value: string) { return value.split('-').reverse().join('.') }
 
-export function WeightChart({ weights, historyLink = false }: { weights: readonly Weight[]; historyLink?: boolean }) {
+export function WeightChart({ weights, historyLink = false, loading = false }: {
+  weights: readonly Weight[]; historyLink?: boolean; loading?: boolean
+}) {
   const title = useId()
   const description = useId()
   const hint = useId()
@@ -38,7 +41,7 @@ export function WeightChart({ weights, historyLink = false }: { weights: readonl
 
   return <section className="card chart-card" aria-labelledby={title}>
     <h2 id={title}>График веса</h2>
-    {!first || !last || !selected || plot.minimum === null || plot.maximum === null ? <p>Для графика нужны измерения веса.</p> : <>
+    {loading ? <LoadingState label="Загружаем график веса…" /> : !first || !last || !selected || plot.minimum === null || plot.maximum === null ? <p>Для графика нужны измерения веса.</p> : <>
       <div className="chart-heading">
         <output className="chart-readout" aria-label="Выбранное измерение" aria-live="polite" aria-atomic="true">
           <strong>{amount(selected.kg)} <span>кг</span></strong>

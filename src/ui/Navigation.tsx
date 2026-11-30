@@ -25,7 +25,6 @@ export function getRoute(hash: string): Route {
 export function Navigation({ active, showPhotos = true, showDocuments = true }: { active: Route; showPhotos?: boolean; showDocuments?: boolean }) {
   return (
     <nav className="navigation" aria-label="Разделы дневника">
-      <span className="navigation-label" aria-hidden="true">МОЙ ДНЕВНИК</span>
       {Object.keys(routes).filter(isRoute).filter(id => (id !== 'photos' || showPhotos) && (id !== 'documents' || showDocuments)).map(id => (
         <a key={id} href={`#${id}`} aria-current={active === id ? 'page' : undefined}>
           <Icon name={id} />

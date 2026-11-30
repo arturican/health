@@ -5,7 +5,7 @@ import { gzipSync } from 'node:zlib'
 
 const encoding = process.env['HEALTH_BENCH_ENCODING'] ?? 'identity'
 if (!['identity', 'gzip'].includes(encoding)) throw new Error('Invalid benchmark encoding')
-const root = resolve('dist')
+const root = resolve(process.env['HEALTH_BENCH_DIST'] ?? 'dist')
 const csp = (await readFile('deploy/nginx.conf', 'utf8'))
   .match(/add_header Content-Security-Policy "([^"]+)" always;/)?.[1]
 if (!csp) throw new Error('Missing production CSP')
@@ -27,7 +27,7 @@ createServer(async (req, res) => {
     if (!file.startsWith(root + '/')) throw new Error('Invalid path')
     let body = await readFile(file)
     const type = { '.js': 'application/javascript', '.css': 'text/css', '.html': 'text/html',
-      '.svg': 'image/svg+xml', '.ttf': 'font/ttf' }[extname(file)] ?? 'application/octet-stream'
+      '.svg': 'image/svg+xml', '.ttf': 'font/ttf', '.woff2': 'font/woff2' }[extname(file)] ?? 'application/octet-stream'
     res.setHeader('Content-Type', type)
     res.setHeader('Content-Security-Policy', csp)
     res.setHeader('Cache-Control', 'no-store')
@@ -39,4 +39,4 @@ createServer(async (req, res) => {
     res.setHeader('Content-Length', body.length)
     res.end(req.method === 'HEAD' ? undefined : body)
   } catch { res.writeHead(404); res.end() }
-}).listen(4173, '127.0.0.1')
+}).listen(4173, '127.0.0.1', () => { console.log('Benchmark ready at http://127.0.0.1:4173') })
