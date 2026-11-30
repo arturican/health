@@ -2,7 +2,7 @@
 .dashboard-heading > p { color: var(--muted); font-size: 14px; }
 .dashboard-heading .quick-actions { margin: 20px 0 0; }
 .dashboard-heading .quick-actions a { border: 0; border-radius: 12px; background: var(--accent-soft); }
-.dashboard-heading .quick-actions a:first-child { background: var(--accent); }
+.dashboard-heading .quick-actions a:first-child { background: var(--accent); color: #fff; }
 .today-page .today-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .page h2 .icon { width: 22px; height: 22px; vertical-align: middle; margin-right: 6px; color: var(--accent); }
 .today-page .weight-summary { background: white; }
