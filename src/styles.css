@@ -134,6 +134,22 @@ meter::-moz-meter-bar { background: var(--accent); }
   dl { grid-template-columns: 1fr; gap: 4px; }
   dd + dt { margin-top: 12px; }
 }
+.loading-state { display: grid; gap: var(--md-space-3); }
+.loading-state p { color: var(--muted); }
+.loading-placeholder {
+  width: min(100%, 16rem);
+  height: 8px;
+  border-radius: var(--md-corner-full);
+  background: var(--md-surface-container-high);
+}
+.loading-placeholder::before {
+  display: block;
+  content: "";
+  width: 40%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--md-secondary);
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
 }

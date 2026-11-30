@@ -4,6 +4,7 @@ import { listenAccountChanges } from './accountChanges'
 import { login, logout, restoreSession } from './auth'
 import { Feedback, useAction } from '../ui/actions'
 import { Field } from '../ui/Field'
+import { LoadingState } from '../ui/LoadingState'
 import './auth.css'
 import { RegistrationForm } from './RegistrationForm'
 import { PasswordRecovery, readPasswordLink, type RecoveryMode } from './PasswordRecovery'
@@ -44,7 +45,7 @@ export function AuthBoundary({ children }: PropsWithChildren) {
     onRequest={() => { setRecovery(typeof recovery === 'object' && recovery.purpose === 'verify_email' ? 'verify_request' : 'request') }}
     onFinished={() => { setRecovery('finished') }} />
   if (state.session && state.diary) return <Fragment key={state.epoch}>{children}</Fragment>
-  if (checking) return <main className="page auth-page"><section className="card auth-card"><p role="status">Проверяем вход…</p></section></main>
+  if (checking) return <main className="page auth-page"><section className="card auth-card"><LoadingState label="Проверяем вход…" /></section></main>
   if (error) return <main className="page auth-page"><section className="card auth-card"><h1>Не удалось открыть дневник</h1><p role="alert">{error}</p>
     <button type="button" onClick={() => { setError(null); setChecking(true); setAttempt(value => value + 1) }}>Повторить подключение</button></section></main>
   return <EntryForms onRecover={() => { setRecovery('request') }} />

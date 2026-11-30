@@ -45,7 +45,7 @@ function TodayContent() {
     <ActivitySummary />
     </div>
     <div className="dashboard-content">
-    <WeightChart weights={data?.weights ?? []} historyLink />
+    <WeightChart weights={data?.weights ?? []} loading={!data} historyLink />
     <TodayMeals />
     {data && <BmiCard profile={data.profile} weight={weight} date={day} />}
     <section className="card materials-card" aria-labelledby="materials-title">

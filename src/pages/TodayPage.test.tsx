@@ -68,3 +68,12 @@ it('сохраняет точность введённых веса и длит�
   expect(await screen.findByText('0,0001 кг, измерено 14.10.2026.')).toBeVisible()
   expect(await screen.findByText('0,0001 мин; ручная оценка: 0,0001 ккал')).toBeVisible()
 })
+
+it('показывает загрузку графика до подтверждения отсутствия измерений', async () => {
+  render(<DayProvider><TodayPage /></DayProvider>)
+  const chart = within(screen.getByRole('region', { name: 'График веса' }))
+  expect(chart.getByRole('status')).toHaveTextContent('Загружаем график веса')
+  expect(chart.queryByText('Для графика нужны измерения веса.')).not.toBeInTheDocument()
+  expect(await chart.findByText('Для графика нужны измерения веса.')).toBeVisible()
+  expect(chart.queryByRole('status')).not.toBeInTheDocument()
+})
