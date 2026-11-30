@@ -1,30 +1,49 @@
-.dashboard-heading .eyebrow { color: var(--muted); font-size: 11px; letter-spacing: .14em; margin-bottom: 12px; }
-.dashboard-heading > p { color: var(--muted); font-size: 14px; }
-.dashboard-heading .quick-actions { margin: 20px 0 0; }
-.dashboard-heading .quick-actions a { border: 0; border-radius: 12px; background: var(--accent-soft); }
-.dashboard-heading .quick-actions a:first-child { background: var(--accent); color: #fff; }
-.today-page .today-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.dashboard-heading {
+  padding: clamp(20px, 3vw, 32px);
+  border-radius: var(--md-corner-extra-large);
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+.dashboard-heading h1 { font-size: var(--md-display); }
+.dashboard-heading .quick-actions { margin: var(--md-space-6) 0 0; }
+.quick-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--md-target);
+  padding: 8px 16px;
+  border-radius: var(--md-corner-full);
+  background: var(--surface);
+  color: var(--accent);
+  font-size: var(--md-label);
+  font-weight: 600;
+  text-decoration: none;
+}
+.quick-actions a:hover { background: var(--md-surface-container-high); color: var(--ink); }
+.quick-actions a:first-child { background: var(--accent); color: var(--md-on-primary); }
+.quick-actions a:first-child:hover { background: var(--accent-dark); color: var(--md-on-primary); }
+.today-page .today-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--md-space-6); }
 .page h2 .icon { width: 22px; height: 22px; vertical-align: middle; margin-right: 6px; color: var(--accent); }
-.today-page .weight-summary { background: white; }
+.today-page .weight-summary { background: var(--md-weight-container); border-color: transparent; }
+.today-page .activity-summary { background: var(--md-activity-container); border-color: transparent; }
 .today-page .weight-summary p { font-size: 13px; color: var(--muted); font-weight: 400; letter-spacing: normal; }
-.today-page .weight-summary .icon { color: #C80D68; }
-.today-page .activity-summary .icon { color: #007BA6; }
+.today-page .weight-summary .icon { color: var(--md-weight); }
+.today-page .activity-summary .icon { color: var(--md-activity); }
 .today-page .nutrition-summary > p:nth-of-type(2), .today-page .activity-summary > p:first-of-type { font-size: 24px; font-weight: 700; }
-.dashboard-content { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px; margin-top: 24px; align-items: start; }
+.dashboard-content { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--md-space-6); margin-top: 24px; align-items: start; }
 .dashboard-content > .card { margin: 0; }
 .dashboard-content .chart-card { min-width: 0; }
 .dashboard-content .energy-panel { grid-column: 1 / -1; }
-.dashboard-content .energy-panel .card { border-top: 0; }
-.materials-card a { display: flex; gap: 12px; align-items: center; min-height: 48px; margin-top: 12px; padding: 12px; border-radius: 12px; background: #F6F8FA; text-decoration: none; }
+.materials-card a { display: flex; gap: 12px; align-items: center; min-height: 48px; margin-top: 12px; padding: 12px; border-radius: var(--md-corner-medium); background: var(--md-surface-container); text-decoration: none; }
 .materials-card svg { flex: 0 0 24px; }
 .meal-bars { list-style: none; padding: 0; margin-block: 24px; }
 .meal-bars li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin-top: 18px; font-size: 14px; }
 .meal-bars strong { font-size: 12px; color: var(--muted); }
 .meal-bars meter { grid-column: 1 / -1; width: 100%; margin: 0; }
-.today-page .chart-line { stroke: #C80D68; }
-.today-page .chart-selected { border-color: #C80D68; }
-.today-page .chart-sample-dot { background: #C80D68; box-shadow: 0 0 0 1px #C80D68; }
-.today-page .weight-chart stop { stop-color: #C80D68; }
+.today-page .chart-line { stroke: var(--md-weight); }
+.today-page .chart-selected { border-color: var(--md-weight); }
+.today-page .chart-sample-dot { background: var(--md-weight); box-shadow: 0 0 0 1px var(--md-weight); }
+.today-page .weight-chart stop { stop-color: var(--md-weight); }
 @media (max-width: 1199px) {
   .today-page .today-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

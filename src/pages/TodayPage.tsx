@@ -22,9 +22,8 @@ function TodayContent() {
   const weight = data?.weights[0] ?? null
   return <section className="page today-page" aria-labelledby="today-title">
     <header className="dashboard-heading">
-    <p className="eyebrow">ЛИЧНОЕ ПРОСТРАНСТВО</p>
     <h1 id="today-title">Сегодня</h1>
-    <p>Сводка за {day.split('-').reverse().join('.')}. Дневник хранится на сервере вашего аккаунта.</p>
+    <p>Сводка за {day.split('-').reverse().join('.')}.</p>
     <nav className="actions quick-actions" aria-label="Быстрые записи">
       <a href="#weight">Записать вес</a>
       <a href="#nutrition">Записать еду</a>

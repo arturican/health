@@ -82,6 +82,7 @@ production/VPS/deploy не входят в работу.
 | [T286](docs/tasks/T286.md) | done | Исходные измерения и план аудита | T284 |
 | [T287](docs/tasks/T287.md) | done | Актуализация уязвимых зависимостей | T286 |
 | [T288](docs/tasks/T288.md) | done | Токены Material 3 и выбор темы | T287 |
+| [T289](docs/tasks/T289.md) | done | Оболочка и обзор дня Material 3 | T288 |
 
 ## Настройка рабочего процесса Codex
 
