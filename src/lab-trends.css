@@ -11,13 +11,13 @@
 .lab-scale-bottom { top: 83.3333%; }
 .lab-canvas { height: 240px; position: relative; min-width: 0; }
 .lab-canvas svg { width: 100%; height: 100%; display: block; }
-.lab-grid-line { fill: none; stroke: #E7EDF2; stroke-width: 1; vector-effect: non-scaling-stroke; }
-.lab-series-line { fill: none; stroke: #560BAD; stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.lab-point { position: absolute; width: 8px; height: 8px; border: 2px solid white; background: #560BAD; box-shadow: 0 0 0 1px #560BAD; border-radius: 50%; transform: translate(-50%, -50%); }
-.lab-point-selected { width: 12px; height: 12px; background: white; border: 3px solid #560BAD; box-shadow: 0 0 0 5px #560BAD1A; }
+.lab-grid-line { fill: none; stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.lab-series-line { fill: none; stroke: var(--md-tertiary); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.lab-point { position: absolute; width: 8px; height: 8px; border: 2px solid var(--surface); background: var(--md-tertiary); box-shadow: 0 0 0 1px var(--md-tertiary); border-radius: 50%; transform: translate(-50%, -50%); }
+.lab-point-selected { width: 12px; height: 12px; background: var(--surface); border: 3px solid var(--md-tertiary); box-shadow: 0 0 0 5px color-mix(in srgb, var(--md-tertiary), transparent 85%); }
 .lab-date-axis { grid-column: 2; display: flex; justify-content: space-between; gap: 12px; padding-inline: 6.6667%; font-size: 12px; color: var(--muted); }
 .lab-date-axis span:only-child { margin: auto; }
-.lab-selected { padding: 20px; background: #F6F8FA; border-radius: 14px; }
+.lab-selected { padding: 20px; background: var(--md-surface-container); border-radius: var(--md-corner-large); }
 .lab-trends .lab-selected h3 { margin-top: 0; }
 .lab-selected p { font-size: 13px; color: var(--muted); margin-top: 16px; }
 .lab-selected button { margin-top: 16px; }
