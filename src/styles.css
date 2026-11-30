@@ -88,9 +88,9 @@ button, .primary-link {
   color: var(--md-on-primary);
   text-decoration: none;
   cursor: pointer;
-  transition: background var(--md-motion-short) ease, box-shadow var(--md-motion-short) ease;
+  transition: box-shadow var(--md-motion-short) ease;
 }
-button:hover, .primary-link:hover { background: var(--accent-dark); color: var(--md-on-primary); box-shadow: var(--md-elevation-1); }
+button:enabled:hover, .primary-link:hover { background: var(--accent-dark); color: var(--md-on-primary); box-shadow: var(--md-elevation-1); }
 button:disabled { cursor: not-allowed; background: var(--md-surface-container-high); color: var(--muted); border-color: transparent; box-shadow: none; }
 .primary-link { margin-top: 16px; }
 .secondary { color: var(--md-on-primary-container); background: var(--accent-soft); border-color: transparent; }

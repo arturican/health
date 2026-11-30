@@ -87,6 +87,7 @@ production/VPS/deploy не входят в работу.
 | [T291](docs/tasks/T291.md) | done | Рабочие формы и настройки Material 3 | T290 |
 | [T292](docs/tasks/T292.md) | done | WOFF2 и повтор холодной загрузки | T291 |
 | [T293](docs/tasks/T293.md) | done | Загрузка и пустой график | T292 |
+| [T294a](docs/tasks/T294a.md) | done | Контраст при разблокировке кнопок | T293 |
 
 ## Настройка рабочего процесса Codex
 

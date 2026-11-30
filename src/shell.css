@@ -86,9 +86,9 @@
 }
 .page > dl { padding: 24px; border: 1px solid var(--line); border-radius: var(--md-corner-extra-large); background: var(--surface); }
 .card h3, .card h4 { margin-top: 0; }
-.record-list .actions button { color: var(--md-on-secondary-container); background: var(--md-secondary-container); border-color: transparent; }
+.record-list .actions button:enabled { color: var(--md-on-secondary-container); background: var(--md-secondary-container); border-color: transparent; }
 .record-list .actions button:enabled:hover { background: var(--md-surface-container-high); color: var(--ink); }
-.record-list .actions button[aria-label^="Удалить"] { color: var(--md-error); background: var(--md-error-container); border-color: transparent; }
+.record-list .actions button[aria-label^="Удалить"]:enabled { color: var(--md-error); background: var(--md-error-container); border-color: transparent; }
 .record-list .actions button[aria-label^="Удалить"]:enabled:hover { background: color-mix(in srgb, var(--md-error-container), var(--md-error) 10%); color: var(--md-error); }
 @media (max-width: 380px) {
   .card, .form-grid, .confirmation { padding: 16px; }
