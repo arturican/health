@@ -84,6 +84,7 @@ production/VPS/deploy не входят в работу.
 | [T288](docs/tasks/T288.md) | done | Токены Material 3 и выбор темы | T287 |
 | [T289](docs/tasks/T289.md) | done | Оболочка и обзор дня Material 3 | T288 |
 | [T290](docs/tasks/T290.md) | done | Графики и сводки Material 3 | T289 |
+| [T291](docs/tasks/T291.md) | done | Рабочие формы и настройки Material 3 | T290 |
 
 ## Настройка рабочего процесса Codex
 
