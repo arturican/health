@@ -32,7 +32,7 @@ export default defineConfig({
   webServer: {
     command: 'npm run preview -- --host 127.0.0.1 --port 4173 --strictPort',
     env: { HEALTH_API_PROXY: 'http://127.0.0.1:4181' },
-    url: 'http://127.0.0.1:4173',
+    wait: { stdout: /Local:.*127\.0\.0\.1:4173/ },
     reuseExistingServer: false,
   },
 })

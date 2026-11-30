@@ -39,6 +39,23 @@ Axe внедряется через page.evaluate (браузерный драй
 что inline script и внешний fetch самой страницы по-прежнему блокируются.
 Vitest Browser использует отдельный dev-harness без production CSP.
 
+## Дизайн и аудит зависимостей
+
+Общий порог V8 — 85% строк и 80% ветвлений. Проверка покрывает файлы
+из vite.config.ts и дополняется компонентными тестами Chromium и Playwright.
+Сценарий выбора темы в штатном E2E проверяет перезагрузку, навигацию и смену темы
+ОС. Для синтетических снимков, проверки ширин и axe запустите:
+
+```bash
+npm run build
+HEALTH_CAPTURE_THEME=light HEALTH_CAPTURE_OUTPUT=/tmp/health-light npx playwright test --config tests/performance/material-capture.config.ts material-capture.spec.ts
+HEALTH_CAPTURE_THEME=dark HEALTH_CAPTURE_OUTPUT=/tmp/health-dark npx playwright test --config tests/performance/material-capture.config.ts material-capture.spec.ts
+```
+
+CI проверяет `npm audit --omit=dev --audit-level=moderate` для runtime
+и `npm audit --audit-level=high` для всего дерева. Сборка API включена
+в build job. Публикация frontend по-прежнему использует проверенный артефакт.
+
 ## Окружение
 
 В репозитории зафиксированы Node 24.22.0 в [.nvmrc](../.nvmrc) и npm 11.19.1
