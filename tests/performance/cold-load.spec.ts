@@ -2,6 +2,12 @@ import { z } from 'zod'
 import { createPool } from '../../src/server/database'
 import { expect, test } from '../e2e/fixtures'
 
+declare global {
+  interface Window {
+    coldPaint: { lcp: number; shifts: { time: number; value: number }[] }
+  }
+}
+
 test.setTimeout(90000)
 for (const run of [1, 2, 3, 4, 5]) test('cold load ' + String(run), async ({ page, context, account }) => {
   const admin = createPool(process.env['HEALTH_E2E_ADMIN_URL'])
@@ -30,6 +36,20 @@ for (const run of [1, 2, 3, 4, 5]) test('cold load ' + String(run), async ({ pag
   page.on('response', response => {
     if (response.status() >= 400) errors.push('HTTP ' + String(response.status()) + ' ' + new URL(response.url()).pathname)
   })
+  await page.addInitScript(() => {
+    window.coldPaint = { lcp: 0, shifts: [] }
+    new PerformanceObserver(list => {
+      for (const entry of list.getEntries()) window.coldPaint.lcp = entry.startTime
+    }).observe({ type: 'largest-contentful-paint', buffered: true })
+    new PerformanceObserver(list => {
+      for (const entry of list.getEntries()) {
+        if ('hadRecentInput' in entry && entry.hadRecentInput === false
+          && 'value' in entry && typeof entry.value === 'number') {
+          window.coldPaint.shifts.push({ time: entry.startTime, value: entry.value })
+        }
+      }
+    }).observe({ type: 'layout-shift', buffered: true })
+  })
   await page.goto('/#today')
   await expect(page.getByRole('checkbox', { name: 'За этот день внесена вся еда', exact: true })).toBeEnabled()
   const readyMs = await page.evaluate(() => performance.now())
@@ -38,7 +58,17 @@ for (const run of [1, 2, 3, 4, 5]) test('cold load ' + String(run), async ({ pag
   const initial = await page.evaluate(() => {
     const resources = performance.getEntriesByType('resource').filter(
       (item): item is PerformanceResourceTiming => item instanceof PerformanceResourceTiming)
-    return { fcpMs: performance.getEntriesByName('first-contentful-paint')[0]?.startTime,
+    let cls = 0, windowValue = 0, windowStart = -Infinity, previous = -Infinity
+    for (const shift of window.coldPaint.shifts) {
+      if (shift.time - previous >= 1000 || shift.time - windowStart >= 5000) {
+        windowStart = shift.time
+        windowValue = 0
+      }
+      previous = shift.time
+      windowValue += shift.value
+      cls = Math.max(cls, windowValue)
+    }
+    return { lcpMs: window.coldPaint.lcp, cls, requestCount: resources.length + 1, fcpMs: performance.getEntriesByName('first-contentful-paint')[0]?.startTime,
       assets: resources.filter(item => new URL(item.name).pathname.startsWith('/assets/')).map(item =>
         ({ path: new URL(item.name).pathname, encoded: item.encodedBodySize, decoded: item.decodedBodySize,
           transfer: item.transferSize, responseEnd: item.responseEnd })),
@@ -46,13 +76,15 @@ for (const run of [1, 2, 3, 4, 5]) test('cold load ' + String(run), async ({ pag
   })
   expect(Number.isFinite(initial.fcpMs)).toBe(true)
   expect(initial.fcpMs).toBeGreaterThan(0)
+  expect(initial.lcpMs).toBeGreaterThan(0)
+  expect(Number.isFinite(initial.cls)).toBe(true)
   expect(Number.isFinite(initial.lastApiMs)).toBe(true)
   expect(Number.isFinite(readyMs)).toBe(true)
   expect(initial.assets.some(asset => asset.path.endsWith('.js'))).toBe(true)
   for (const asset of initial.assets) {
     expect(asset.encoded).toBeGreaterThan(0)
     expect(asset.decoded).toBeGreaterThan(0)
-    if (process.env['HEALTH_BENCH_ENCODING'] === 'gzip') expect(asset.encoded).toBeLessThan(asset.decoded)
+    if (process.env['HEALTH_BENCH_ENCODING'] === 'gzip' && !asset.path.endsWith('.woff2')) expect(asset.encoded).toBeLessThan(asset.decoded)
     else expect(asset.encoded).toBe(asset.decoded)
   }
   const metrics = z.object({ metrics: z.array(z.object({ name: z.string(), value: z.number() })) })

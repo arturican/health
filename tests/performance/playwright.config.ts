@@ -10,5 +10,5 @@ export default defineConfig({
   reporter: 'list',
   projects: [{ name: 'cold-chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1360, height: 900 } } }],
   webServer: { command: 'node tests/performance/server.mjs',
-    cwd: fileURLToPath(new URL('../../', import.meta.url)), url: 'http://127.0.0.1:4173', reuseExistingServer: false },
+    cwd: fileURLToPath(new URL('../../', import.meta.url)), wait: { stdout: /Benchmark ready at http:/ }, reuseExistingServer: false },
 })

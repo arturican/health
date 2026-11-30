@@ -85,6 +85,7 @@ production/VPS/deploy не входят в работу.
 | [T289](docs/tasks/T289.md) | done | Оболочка и обзор дня Material 3 | T288 |
 | [T290](docs/tasks/T290.md) | done | Графики и сводки Material 3 | T289 |
 | [T291](docs/tasks/T291.md) | done | Рабочие формы и настройки Material 3 | T290 |
+| [T292](docs/tasks/T292.md) | done | WOFF2 и повтор холодной загрузки | T291 |
 
 ## Настройка рабочего процесса Codex
 
