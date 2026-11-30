@@ -35,6 +35,9 @@ test('синтетический дневник на всех экранах', a
     expect.soft(violations, title + ' — ' + theme).toEqual([])
     await page.mouse.move(0, 0)
     await page.screenshot({ path: info.outputPath(title + '-' + theme + '.png'), fullPage: true, animations: 'disabled' })
+    if (title === 'Сегодня') {
+      await page.screenshot({ path: info.outputPath('overview-' + theme + '.png'), animations: 'disabled' })
+    }
     for (const width of [360, 390, 768, 1024, 1280, 1440, 1920, 2560]) {
       const original = page.viewportSize()
       if (!original) throw new Error('Проверка требует заданного viewport')

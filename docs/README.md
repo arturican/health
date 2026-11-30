@@ -19,6 +19,7 @@
 | Какие правила соблюдать в задаче? | [AGENTS](../AGENTS.md), [порядок работы](WORKFLOW.md), [стандарты кода](CODING_STANDARDS.md), [шаблон запроса](../START_ONE_TASK.md) |
 | Какие проверки запускать? | [Тестирование](TESTING.md), [сценарии приёмки](TEST_CASES.md), [проверка Mermaid](MERMAID_TOOLING.md) |
 | Как устроены интерфейс и зависимости? | [Дизайн](DESIGN.md), [архив макетов](../design/desktop/README.md), [закреплённые версии](DEPENDENCIES.md) |
+| Какие изменения внесены по итогам аудита? | [Аудит](AUDIT-REPORT.md), [дизайн-система](DESIGN-SYSTEM.md), [безопасность](SECURITY-REPORT.md), [производительность](PERFORMANCE-REPORT.md), [итоговая приёмка](FINAL-REPORT.md) |
 
 ## Эксплуатация и данные
 

@@ -3,7 +3,8 @@
 .settings-plan { grid-column: 2; grid-row: 1; min-width: 0; }
 .settings-page .settings-plan > .card, .settings-page .settings-privacy > .card:first-child { margin: 0; }
 .settings-page .card > p { color: var(--muted); font-size: 14px; }
-.settings-page .settings-privacy fieldset { margin: 24px 0 16px; border: 0; background: var(--md-surface-container); padding: 16px; border-radius: var(--md-corner-medium); }
+.settings-page .settings-privacy form { display: flex; flex-wrap: wrap; align-items: start; gap: var(--md-space-2); }
+.settings-page .settings-privacy fieldset { flex: 1 1 100%; margin: 24px 0 8px; border: 0; background: var(--md-surface-container); padding: 16px; border-radius: var(--md-corner-medium); }
 .settings-page .settings-privacy .field { display: flex; flex-direction: row; align-items: center; gap: 12px; margin-block: 12px; }
 .settings-page .settings-privacy .field label { padding-block: 8px; }
 .settings-page .settings-privacy .field input { flex: 0 0 20px; }
@@ -18,5 +19,16 @@
 .settings-page .text-backup form { margin-top: 24px; }
 .settings-page .text-backup form > button, .settings-page .settings-backups form > button { margin-top: 16px; }
 .settings-page > section[aria-labelledby="delete-diary-title"] { margin-top: 24px; padding: 28px; border-radius: var(--md-corner-extra-large); border: 1px solid var(--md-error); background: color-mix(in srgb, var(--md-error-container), var(--surface) 55%); }
+.settings-page .settings-privacy form > button[type="button"]:enabled {
+  color: var(--md-on-secondary-container);
+  background: var(--md-secondary-container);
+  border-color: transparent;
+}
+.settings-page > section[aria-labelledby="delete-diary-title"] > button { margin-top: var(--md-space-4); }
+.settings-page > section[aria-labelledby="delete-diary-title"] > button:enabled {
+  color: var(--md-error);
+  background: var(--md-error-container);
+  border-color: currentColor;
+}
 .settings-page > section[aria-labelledby="delete-diary-title"] > h2 { margin-top: 0; }
 @media (max-width: 1199px) { .settings-layout, .settings-backups { grid-template-columns: minmax(0, 1fr); } .settings-privacy, .settings-plan { grid-column: auto; grid-row: auto; } }
